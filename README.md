@@ -26,7 +26,7 @@ Aplicação disponível para execução local. A publicação na nuvem e as capt
 - [Repositório no GitHub](https://github.com/LukCandeia/Portifolio-LukasCandeia)
 - [Wireframes desktop e mobile no Figma](https://www.figma.com/design/XiiwqOVqEPktVu3hyc7EsA/Portif%C3%B3lio-2026?node-id=3-2)
 - [Documentação do formulário](docs/FORMULARIO.md)
-- Site publicado: [Portifólio.](https://github.com/LukCandeia/Portifolio-LukasCandeia)
+- Site publicado: [lukascandeia.me](https://lukascandeia.me)
 
 ## Funcionalidades
 
@@ -75,7 +75,7 @@ Abra o endereço mostrado pelo Vite. A configuração pública do formulário fi
 
 ## Deploy
 
-Execute npm run build e publique o diretório dist em uma hospedagem estática. Para conferir o build localmente, execute npm run preview após a compilação. Atualize o link em **Links úteis** quando o endereço público for verificado.
+Execute npm run build e publique o diretório dist em uma hospedagem estática. Para conferir o build localmente, execute npm run preview após a compilação. O site é publicado no Render como site estático, no domínio [lukascandeia.me](https://lukascandeia.me), com DNS na Cloudflare.
 
 ## Estrutura de pastas
 
