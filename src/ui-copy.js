@@ -13,7 +13,10 @@ export const uiCopy = {
     message: 'Mensagem',
     send: 'Enviar mensagem',
     sending: 'Enviando…',
-    privacy: 'Nome, e-mail e mensagem serão enviados pelo Formspree para que eu possa responder.',
+    privacy:
+      'Nome, e-mail e mensagem são enviados por um serviço próprio e entregues no meu e-mail para que eu possa responder. A Cloudflare verifica se o envio não é automatizado.',
+    captcha: 'Não foi possível confirmar que você não é um robô. Tente novamente.',
+    captchaPending: 'Aguarde a verificação anti-spam terminar e tente novamente.',
     unavailable:
       'O formulário ainda não está disponível. Entre em contato pelo e-mail nesta seção.',
     success: 'Mensagem enviada! Obrigado pelo contato.',
@@ -40,7 +43,10 @@ export const uiCopy = {
     message: 'Message',
     send: 'Send message',
     sending: 'Sending…',
-    privacy: 'Your name, email and message will be sent through Formspree so I can reply.',
+    privacy:
+      'Your name, email and message are sent through my own service and delivered to my inbox so I can reply. Cloudflare checks that the submission is not automated.',
+    captcha: 'We could not confirm you are not a bot. Please try again.',
+    captchaPending: 'Please wait for the spam check to finish and try again.',
     unavailable:
       'The form is not available yet. Please contact me using the email in this section.',
     success: 'Message sent! Thanks for getting in touch.',

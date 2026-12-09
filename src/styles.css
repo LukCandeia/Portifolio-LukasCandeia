@@ -1611,3 +1611,13 @@ svg.portfolio-icon {
   vertical-align: -0.12em;
   flex: none;
 }
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.turnstile {
+  min-height: 65px;
+}

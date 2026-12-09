@@ -1,7 +1,10 @@
 import { useRef, useState } from 'react';
-import { formspreeEndpoint } from '../config.js';
-import { isFormspreeEndpoint, sendContact } from '../contact.js';
+import { contactEndpoint, turnstileSiteKey } from '../config.js';
+import { isContactEndpoint, sendContact } from '../contact.js';
 import { toolIcons } from '../tool-icons.jsx';
+import { Turnstile } from './Turnstile.jsx';
+
+const CONTACT_EMAIL = 'contato@lukascandeia.me';
 
 function ContactIcon({ kind }) {
   if (kind === 'github')
@@ -24,20 +27,16 @@ function ContactIcon({ kind }) {
           <path d="M7 10v7m0-11v1m4 10v-7m0 3c0-4 6-4 6 0v4" />
         </>
       )}
-      {kind === 'whatsapp' && (
-        <>
-          <path d="M20 12a8 8 0 0 1-12 7l-5 2 2-5a8 8 0 1 1 15-4Z" />
-          <path d="M8 8c0 5 3 8 8 8l1-3-3-1-1 1-2-2 1-1-1-3Z" />
-        </>
-      )}
     </svg>
   );
 }
 
-export function Contact({ language, text, ui }) {
+export function Contact({ language, theme, text, ui }) {
   const formRef = useRef(null);
   const pending = useRef(false);
-  const configured = isFormspreeEndpoint(formspreeEndpoint);
+  const captcha = useRef(null);
+  const [token, setToken] = useState('');
+  const configured = isContactEndpoint(contactEndpoint) && !!turnstileSiteKey;
   const [state, setState] = useState(configured ? '' : 'unavailable');
   const [errors, setErrors] = useState({});
   const sending = state === 'sending';
@@ -57,12 +56,24 @@ export function Contact({ language, text, ui }) {
       form.elements[Object.keys(nextErrors)[0]].focus();
       return;
     }
-    const data = new FormData(form);
-    for (const [key, value] of data) data.set(key, value.trim());
+    if (!token) {
+      setState('captchaPending');
+      return;
+    }
+    const payload = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      message: form.elements.message.value.trim(),
+      website: form.elements.website.value,
+      turnstileToken: token,
+    };
     pending.current = true;
     setState('sending');
-    const result = await sendContact(formspreeEndpoint, data);
+    const result = await sendContact(contactEndpoint, payload);
     if (result === 'success') form.reset();
+    // Cada token do Turnstile vale para um único envio.
+    setToken('');
+    captcha.current?.reset();
     pending.current = false;
     setState(result);
   }
@@ -94,15 +105,11 @@ export function Contact({ language, text, ui }) {
         <h2 id="contact-heading">{text.contactHeading}</h2>
         <p>{text.contactCopy}</p>
         <div className="contact-actions">
-          <a className="email-address" href="mailto:Lukasnathan62@gmail.com">
+          <a className="email-address" href={`mailto:${CONTACT_EMAIL}`}>
             <ContactIcon kind="email" />
-            Lukasnathan62@gmail.com
+            {CONTACT_EMAIL}
           </a>
           <div className="contact-links">
-            <a href="https://wa.me/5531988378504" target="_blank" rel="noopener noreferrer">
-              <ContactIcon kind="whatsapp" />
-              WhatsApp
-            </a>
             <a
               href="https://www.linkedin.com/in/lukascandeia"
               target="_blank"
@@ -145,6 +152,25 @@ export function Contact({ language, text, ui }) {
           <textarea {...inputProps('message')} rows={5} maxLength={5000} />
           {error('message')}
         </label>
+        {/* Honeypot: invisível para pessoas, preenchido por robôs. */}
+        <div className="honeypot" aria-hidden="true">
+          <label>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+        {configured && (
+          <Turnstile
+            siteKey={turnstileSiteKey}
+            language={language}
+            theme={theme}
+            controlRef={captcha}
+            onToken={(value) => {
+              setToken(value);
+              if (value) setState((current) => (current === 'captchaPending' ? '' : current));
+            }}
+          />
+        )}
         <p className="form-privacy" id="form-privacy">
           {ui.privacy}
         </p>
