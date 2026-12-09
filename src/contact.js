@@ -1,19 +1,26 @@
-export function isFormspreeEndpoint(endpoint) {
-  return (
-    typeof endpoint === 'string' && /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)
-  );
+export function isContactEndpoint(endpoint) {
+  if (typeof endpoint !== 'string') return false;
+  try {
+    const url = new URL(endpoint);
+    return url.protocol === 'https:' && url.hostname === 'api.lukascandeia.me';
+  } catch {
+    return false;
+  }
 }
 
-export async function sendContact(endpoint, data, request = fetch) {
-  if (!isFormspreeEndpoint(endpoint)) return 'unavailable';
+export async function sendContact(endpoint, payload, request = fetch) {
+  if (!isContactEndpoint(endpoint)) return 'unavailable';
   try {
     const response = await request(endpoint, {
       method: 'POST',
-      body: data,
-      headers: { Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       signal: AbortSignal.timeout(20000),
     });
-    return response.ok ? 'success' : response.status === 429 ? 'limit' : 'error';
+    if (response.ok) return 'success';
+    if (response.status === 429) return 'limit';
+    if (response.status === 403) return 'captcha';
+    return 'error';
   } catch {
     return 'network';
   }

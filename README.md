@@ -34,30 +34,32 @@ Aplicação disponível para execução local. A publicação na nuvem e as capt
 - Seções de apresentação, projetos, experiências, ferramentas e contato.
 - Linha do tempo filtrável. Os projetos com mês confirmado aparecem em ordem de início. Os demais ficam agrupados pelo ano.
 - Cards com tecnologias, detalhes e links para o GitHub.
-- Contato por e-mail, WhatsApp, LinkedIn e GitHub. O formulário valida nome, e-mail e mensagem antes de enviar os dados ao Formspree.
+- Contato por e-mail, LinkedIn e GitHub. O formulário valida nome, e-mail e mensagem, usa o Cloudflare Turnstile contra spam e envia os dados a um endpoint próprio.
 
 ## Tecnologias utilizadas
 
-| Dependência                 | Uso                                                             |
-| --------------------------- | --------------------------------------------------------------- |
-| React e React DOM           | Componentes, estado e renderização no navegador                 |
-| Vite e @vitejs/plugin-react | Servidor de desenvolvimento e build                             |
-| Prettier                    | Formatação                                                      |
-| JavaScript, HTML e CSS      | Lógica, estrutura e apresentação                                |
-| Node.js e npm               | Ferramentas de desenvolvimento e execução dos testes            |
-| Formspree                   | Recebimento dos dados do formulário e encaminhamento por e-mail |
+| Dependência                 | Uso                                                  |
+| --------------------------- | ---------------------------------------------------- |
+| React e React DOM           | Componentes, estado e renderização no navegador      |
+| Vite e @vitejs/plugin-react | Servidor de desenvolvimento e build                  |
+| Prettier                    | Formatação                                           |
+| JavaScript, HTML e CSS      | Lógica, estrutura e apresentação                     |
+| Node.js e npm               | Ferramentas de desenvolvimento e execução dos testes |
+| Cloudflare Turnstile        | Verificação anti-spam do formulário                  |
+| @fontsource-variable        | Fontes DM Sans e Manrope servidas pelo próprio site  |
 
 As versões instaladas constam no package-lock.json. O layout usa CSS próprio, com a grade bento na apresentação e os cartões translúcidos nos dois temas.
 
 ## Arquitetura
 
-O Vite gera HTML, CSS e JavaScript estáticos. O React renderiza as seções a partir dos dados locais. As preferências de tema e idioma ficam no navegador. O formulário faz uma requisição HTTPS ao Formspree, serviço responsável pelo envio ao destinatário configurado.
+O Vite gera HTML, CSS e JavaScript estáticos. O React renderiza as seções a partir dos dados locais. As preferências de tema e idioma ficam no navegador. O formulário faz uma requisição HTTPS ao endpoint próprio [portfolio-contact-api](https://github.com/LukCandeia/portfolio-contact-api), um Cloudflare Worker que confere o Turnstile e entrega a mensagem pela Resend.
 
 ```mermaid
 flowchart LR
   Site[Hospedagem estática] --> Browser[Navegador / React]
-  Browser -->|Dados do formulário| Formspree
-  Formspree --> Email[Caixa de e-mail]
+  Browser -->|Dados do formulário| Worker[api.lukascandeia.me]
+  Worker --> Resend
+  Resend --> Email[contato@lukascandeia.me]
 ```
 
 ## Instalação e execução
@@ -89,7 +91,7 @@ Execute npm run build e publique o diretório dist em uma hospedagem estática. 
 │   ├── ui-copy.js          Textos dos controles e do formulário
 │   ├── projects.js         Dados e links dos projetos
 │   ├── timeline.js         Agrupamento cronológico
-│   ├── contact.js          Requisição ao Formspree
+│   ├── contact.js          Requisição ao endpoint de contato
 │   └── styles.css          Layout, temas e estados de interação
 ├── tests/                  Testes de conteúdo, timeline e contato
 ├── index.html
@@ -114,5 +116,5 @@ O comando roda os testes do Node.js e gera o build de produção. Os testes do f
 
 - [Fontes das descrições dos projetos](docs/FONTES.md)
 - [Modelo de README do professor João Paulo Aramuni](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md)
-- [Documentação do React](https://react.dev/), [Vite](https://vite.dev/) e [Formspree](https://help.formspree.io/)
+- [Documentação do React](https://react.dev/), [Vite](https://vite.dev/), [Cloudflare Workers](https://developers.cloudflare.com/workers/) e [Turnstile](https://developers.cloudflare.com/turnstile/)
 - Lukas Candeia • [GitHub](https://github.com/LukCandeia) • [LinkedIn](https://www.linkedin.com/in/lukascandeia)

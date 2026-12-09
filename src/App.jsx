@@ -228,7 +228,7 @@ export default function App() {
             ))}
           </div>
         </section>
-        <Contact language={language} text={t} ui={ui} />
+        <Contact language={language} theme={theme} text={t} ui={ui} />
       </main>
       <footer className="wrap">
         <span>© 2026 Lukas Candeia</span>
