@@ -1603,3 +1603,13 @@ dialog .source-note {
     visibility: hidden;
   }
 }
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.turnstile {
+  min-height: 65px;
+}

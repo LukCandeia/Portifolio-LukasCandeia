@@ -1,18 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isFormspreeEndpoint, sendContact } from '../src/contact.js';
-const endpoint = 'https://formspree.io/f/testid';
+import { isContactEndpoint, sendContact } from '../src/contact.js';
+const endpoint = 'https://api.lukascandeia.me/contact';
 test('não envia dados sem endpoint válido', async () => {
   let requests = 0;
   for (const url of [
     '',
-    'https://outro.site/f/test',
-    'https://formspree.io/f/',
-    'https://formspree.io.evil/f/test',
+    'https://outro.site/contact',
+    'http://api.lukascandeia.me/contact',
+    'https://api.lukascandeia.me.evil/contact',
+    'nao e url',
     null,
     undefined,
   ]) {
-    assert.equal(isFormspreeEndpoint(url), false);
+    assert.equal(isContactEndpoint(url), false);
     assert.equal(
       await sendContact(url, {}, () => {
         requests++;
@@ -23,23 +24,26 @@ test('não envia dados sem endpoint válido', async () => {
   }
   assert.equal(requests, 0);
 });
-test('envia POST e só confirma sucesso após resposta positiva', async () => {
-  const data = new FormData();
-  data.set('message', 'Teste simulado');
+test('envia JSON por POST e só confirma sucesso após resposta positiva', async () => {
+  const payload = { message: 'Teste simulado' };
   assert.equal(
-    await sendContact(endpoint, data, async (url, options) => {
+    await sendContact(endpoint, payload, async (url, options) => {
       assert.equal(url, endpoint);
       assert.equal(options.method, 'POST');
-      assert.equal(options.body, data);
-      assert.equal(options.headers.Accept, 'application/json');
+      assert.deepEqual(JSON.parse(options.body), payload);
+      assert.equal(options.headers['Content-Type'], 'application/json');
       return { ok: true };
     }),
     'success',
   );
 });
-test('distingue limite, rejeição e falha de rede sem sucesso falso', async () => {
+test('distingue limite, captcha, rejeição e falha de rede sem sucesso falso', async () => {
   assert.equal(await sendContact(endpoint, {}, async () => ({ ok: false, status: 429 })), 'limit');
-  assert.equal(await sendContact(endpoint, {}, async () => ({ ok: false, status: 422 })), 'error');
+  assert.equal(
+    await sendContact(endpoint, {}, async () => ({ ok: false, status: 403 })),
+    'captcha',
+  );
+  assert.equal(await sendContact(endpoint, {}, async () => ({ ok: false, status: 400 })), 'error');
   assert.equal(
     await sendContact(endpoint, {}, async () => {
       throw Error('offline');

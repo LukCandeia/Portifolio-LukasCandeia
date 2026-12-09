@@ -1,3 +1,4 @@
-// Endpoint público do formulário, não uma chave secreta.
-// Configure o destinatário Lukasnathan62@gmail.com no painel do Formspree.
-export const formspreeEndpoint = 'https://formspree.io/f/xdegwoao';
+// Endereços públicos, não segredos. As chaves privadas ficam nos secrets do Worker.
+export const contactEndpoint = 'https://api.lukascandeia.me/contact';
+// Site key pública do Cloudflare Turnstile (pode ficar no código).
+export const turnstileSiteKey = '0x4AAAAAAGoLU9hzY-BPBMuJ';
