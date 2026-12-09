@@ -1,16 +1,14 @@
 import { useRef, useState } from 'react';
 import { formspreeEndpoint } from '../config.js';
 import { isFormspreeEndpoint, sendContact } from '../contact.js';
-import { toolIcons } from '../tool-icons.js';
+import { toolIcons } from '../tool-icons.jsx';
 
 function ContactIcon({ kind }) {
   if (kind === 'github')
     return (
-      <svg
-        viewBox="0 0 32 32"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: toolIcons.GitHub }}
-      />
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        {toolIcons.GitHub}
+      </svg>
     );
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
