@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { toolIcons } from '../tool-icons.js';
+import { toolIcons } from '../tool-icons.jsx';
 
 export function ToolsCarousel({ text }) {
   const card = useRef(null);
@@ -115,14 +115,12 @@ export function ToolsCarousel({ text }) {
           <div ref={track} className="tool-track">
             {[0, 1, 2].map((group) => (
               <div className="tool-group" key={group} aria-hidden={group !== 0 ? true : undefined}>
-                {Object.entries(toolIcons).map(([name, path]) => (
+                {Object.entries(toolIcons).map(([name, icon]) => (
                   <div className="tool-item" key={name}>
                     <span className="tool-icon">
-                      <svg
-                        viewBox="0 0 32 32"
-                        aria-hidden="true"
-                        dangerouslySetInnerHTML={{ __html: path }}
-                      />
+                      <svg viewBox="0 0 32 32" aria-hidden="true">
+                        {icon}
+                      </svg>
                     </span>
                     <span>{name}</span>
                   </div>
