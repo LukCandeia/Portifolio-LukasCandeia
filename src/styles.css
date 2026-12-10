@@ -845,7 +845,7 @@ dialog .source-note {
 @media (min-width: 1100px) {
   .bento {
     grid-template-columns: 1fr 0.65fr 0.85fr;
-    grid-template-rows: 300px 190px 160px;
+    grid-template-rows: 300px 190px;
   }
   .introduction {
     grid-row: 1/3;
@@ -1399,12 +1399,12 @@ dialog .source-note {
 }
 @media (min-width: 1100px) {
   .bento {
-    grid-template-rows: 300px 190px 177px;
+    grid-template-rows: 300px 190px;
   }
 }
 @media (min-width: 601px) and (max-width: 1099px) {
   .bento {
-    grid-template-rows: 300px 218px 177px;
+    grid-template-rows: 300px 218px;
   }
   .daily-card {
     grid-column: 1/-1;
@@ -1424,7 +1424,7 @@ dialog .source-note {
 }
 @media (max-width: 600px) {
   .bento {
-    grid-template-rows: auto 205px 177px;
+    grid-template-rows: auto 205px;
   }
   .status-card {
     grid-column: 2;
@@ -1484,7 +1484,7 @@ dialog .source-note {
 }
 @media (max-width: 400px) {
   .bento {
-    grid-template-rows: auto 205px auto 177px;
+    grid-template-rows: auto 205px auto;
   }
   .identity {
     grid-column: 1/-1;
@@ -1511,43 +1511,7 @@ dialog .source-note {
 }
 
 /* Linha do tempo e contatos */
-.project-timeline {
-  list-style: none;
-  margin: 28px 0;
-  padding: 0 0 0 22px;
-  border-left: 1px solid var(--line);
-}
-.timeline-group {
-  position: relative;
-  margin-bottom: 32px;
-}
-.timeline-group::before {
-  content: '';
-  position: absolute;
-  left: -27px;
-  top: 11px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #709571;
-}
-.timeline-date {
-  margin: 0 0 12px;
-  font-size: 19px;
-}
-.timeline-date time {
-  text-transform: capitalize;
-}
-.timeline-note,
-.project-deadline,
-.experience-meta {
-  font-size: 13px;
-  color: var(--muted);
-}
-.timeline-note {
-  margin-bottom: 12px;
-}
-.project-body h4 {
+.project-body h3 {
   font:
     600 21px 'Manrope Variable',
     sans-serif;
@@ -1558,7 +1522,8 @@ dialog .source-note {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: top left;
 }
 .art-caption {
   position: absolute;
@@ -1620,4 +1585,106 @@ svg.portfolio-icon {
 }
 .turnstile {
   min-height: 65px;
+}
+
+/* Reorganização: CV, projetos em destaque, sobre + stack */
+.button.secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.nav-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.nav-cv:hover {
+  background: var(--surface);
+}
+.intro-bottom {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.project-card.featured {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+.project-card.featured .project-art {
+  height: 300px;
+}
+.featured-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 600;
+}
+.projects-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.projects-footer .github-all {
+  margin-top: 0;
+}
+.daily-card {
+  margin-top: 40px;
+}
+.stack-heading {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+.stack-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 18px;
+}
+.about-grid .stack-grid {
+  grid-template-columns: 1fr 1fr;
+}
+.practice-card {
+  padding: 20px 22px;
+}
+.practice-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.practice-card p {
+  margin: 0;
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .project-card.featured {
+    display: block;
+  }
+  .project-card.featured .project-art {
+    height: 235px;
+  }
+}
+@media (max-width: 1000px) {
+  /* O botão Baixar CV da apresentação já cobre telas menores. */
+  .nav-cv {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .about-grid .stack-grid {
+    grid-template-columns: 1fr;
+  }
 }

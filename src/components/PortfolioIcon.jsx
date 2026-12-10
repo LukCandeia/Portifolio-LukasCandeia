@@ -1,6 +1,7 @@
 const paths = {
   diagonal: 'M5 11 11 5M5 5h6v6',
   up: 'M8 13V3M4 7l4-4 4 4',
+  down: 'M8 3v10M4 9l4 4 4-4',
   spark: 'M8 2v12M2 8h12M4 4l8 8m0-8-8 8',
 };
 
