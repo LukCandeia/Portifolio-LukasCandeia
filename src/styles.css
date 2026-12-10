@@ -1677,11 +1677,14 @@ svg.portfolio-icon {
     height: 235px;
   }
 }
+@media (max-width: 1000px) {
+  /* O botão Baixar CV da apresentação já cobre telas menores. */
+  .nav-cv {
+    display: none;
+  }
+}
 @media (max-width: 600px) {
   .about-grid .stack-grid {
     grid-template-columns: 1fr;
-  }
-  .nav-cv {
-    padding: 0 10px;
   }
 }
