@@ -97,7 +97,7 @@ export const copy = {
     ],
     stack: [
       ['Backend', ['JavaScript', 'Node.js', 'Express', 'APIs REST', 'Cloudflare Workers', 'JWT']],
-      ['Bancos de dados', ['MongoDB', 'MySQL']],
+      ['Bancos de dados', ['MongoDB', 'PostgreSQL']],
       ['Outras linguagens', ['Java', 'Python', 'TypeScript']],
       ['Frontend', ['React', 'HTML', 'CSS']],
       ['Ferramentas', ['Git / GitHub', 'GitHub Actions', 'Postman', 'Render', 'Figma', 'VS Code']],
@@ -201,7 +201,7 @@ export const copy = {
     ],
     stack: [
       ['Backend', ['JavaScript', 'Node.js', 'Express', 'REST APIs', 'Cloudflare Workers', 'JWT']],
-      ['Databases', ['MongoDB', 'MySQL']],
+      ['Databases', ['MongoDB', 'PostgreSQL']],
       ['Other languages', ['Java', 'Python', 'TypeScript']],
       ['Frontend', ['React', 'HTML', 'CSS']],
       ['Tools', ['Git / GitHub', 'GitHub Actions', 'Postman', 'Render', 'Figma', 'VS Code']],
