@@ -242,7 +242,10 @@ export const projects = [
     year: 2026,
     startMonth: 7,
     deadlineMonth: 12,
-    media: null,
+    media: {
+      src: './projects/sistema-hospitalar.png',
+      alt: { pt: 'Página inicial do sistema hospitalar', en: 'Hospital system home page' },
+    },
     category: 'backend',
     visual: 'hospital',
     mark: '+',
