@@ -1,4 +1,33 @@
+// Ordem por relevância para vagas de backend: os 4 primeiros aparecem em destaque.
 export const projects = [
+  {
+    id: 'contact-api',
+    year: 2026,
+    startMonth: 12,
+    deadlineMonth: null,
+    media: null,
+    category: 'backend',
+    visual: 'api',
+    mark: 'POST',
+    tags: ['JavaScript', 'Cloudflare Workers', 'Resend'],
+    url: 'https://github.com/LukCandeia/portfolio-contact-api',
+    pt: {
+      title: 'API de contato do portfólio',
+      type: 'Em produção · api.lukascandeia.me',
+      description:
+        'Endpoint serverless que recebe as mensagens deste site e as entrega por e-mail, com proteção anti-spam e testes automatizados.',
+      detail:
+        'Endpoint publicado em um Cloudflare Worker que recebe o formulário de contato deste site. Valida os campos, restringe o CORS às origens do portfólio, confere o Cloudflare Turnstile, usa honeypot e limita 5 envios por minuto por IP antes de entregar a mensagem pela API da Resend. As chaves ficam como secrets, e 12 testes automatizados com node:test cobrem os fluxos de sucesso e de erro.',
+    },
+    en: {
+      title: 'Portfolio contact API',
+      type: 'In production · api.lukascandeia.me',
+      description:
+        'A serverless endpoint that receives messages from this site and delivers them by email, with spam protection and automated tests.',
+      detail:
+        'An endpoint deployed as a Cloudflare Worker that receives this site’s contact form. It validates the fields, restricts CORS to the portfolio’s origins, checks Cloudflare Turnstile, uses a honeypot and allows 5 submissions per minute per IP before delivering the message through the Resend API. Keys are stored as secrets, and 12 automated tests with node:test cover success and error flows.',
+    },
+  },
   {
     id: 'api',
     year: 2026,
@@ -25,6 +54,32 @@ export const projects = [
         'Product management with a custom REST API and an interface that consumes its endpoints.',
       detail:
         'An application for creating, reading, updating and deleting products. The Express server also serves the interface, which consumes the API using Fetch. The README documents routes and the use of Postman to validate endpoints.',
+    },
+  },
+  {
+    id: 'auth',
+    year: 2026,
+    startMonth: null,
+    deadlineMonth: null,
+    media: null,
+    category: 'backend',
+    visual: 'auth',
+    mark: '••••',
+    tags: ['Node.js', 'Cookies', 'JWT'],
+    url: 'https://github.com/LukCandeia/Tratamento-de-login-cookies-e-autenticacao-HTTP',
+    pt: {
+      title: 'Autenticação HTTP',
+      type: 'Laboratório de backend',
+      description: 'Um estudo prático sobre sessões, cookies HttpOnly e autenticação com JWT.',
+      detail:
+        'Laboratório que compara cookies simples, HttpOnly, SameSite e JWT por meio de login, consulta de usuário e logout. Usa usuários em memória e contém etapas intencionalmente vulneráveis para aprendizado. Não é um sistema de autenticação pronto para produção.',
+    },
+    en: {
+      title: 'HTTP authentication',
+      type: 'Backend lab',
+      description: 'A hands-on study of sessions, HttpOnly cookies and JWT authentication.',
+      detail:
+        'A lab comparing simple cookies, HttpOnly, SameSite and JWT through login, user lookup and logout. Users are stored in memory, and some stages are intentionally vulnerable for learning. This is not a production-ready authentication system.',
     },
   },
   {
@@ -57,58 +112,32 @@ export const projects = [
     },
   },
   {
-    id: 'notae',
+    id: 'protege',
     year: 2026,
-    startMonth: null,
-    deadlineMonth: null,
-    media: {
-      src: './projects/notae.png',
-      alt: { pt: 'Tela inicial do Notaê no Obsidian', en: 'Notaê home screen in Obsidian' },
-    },
-    category: 'tool',
-    visual: 'notes',
-    mark: 'Notaê',
-    tags: ['JavaScript', 'Obsidian', 'Markdown'],
-    url: 'https://github.com/LukCandeia/Notae',
-    pt: {
-      title: 'Notaê',
-      type: 'Ferramenta de estudos',
-      description: 'Um complemento local para Obsidian que facilita a organização dos estudos.',
-      detail:
-        'Modelo de vault e complemento local para criar disciplinas, organizar estudos independentes e guardar textos, links e arquivos. O conteúdo permanece em Markdown, sem exigir conta ou chave de API. A interface e a lógica funcionam localmente no Obsidian, sem servidor.',
-    },
-    en: {
-      title: 'Notaê',
-      type: 'Study tool',
-      description: 'A local Obsidian plugin that makes it easier to organize study materials.',
-      detail:
-        'A vault template and local plugin to create subjects, organize independent studies and save text, links and files. Content stays in Markdown, without requiring an account or API key. Its interface and logic run locally in Obsidian, without a server.',
-    },
-  },
-  {
-    id: 'auth',
-    year: 2026,
-    startMonth: null,
-    deadlineMonth: null,
+    startMonth: 2,
+    deadlineMonth: 6,
     media: null,
-    category: 'backend',
-    visual: 'auth',
-    mark: '••••',
-    tags: ['Node.js', 'Cookies', 'JWT'],
-    url: 'https://github.com/LukCandeia/Tratamento-de-login-cookies-e-autenticacao-HTTP',
+    category: 'fullstack',
+    visual: 'protege',
+    mark: 'p+',
+    tags: ['Product discovery', 'UX', 'Web'],
+    team: true,
+    url: 'https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427200-protege',
     pt: {
-      title: 'Autenticação HTTP',
-      type: 'Laboratório de backend',
-      description: 'Um estudo prático sobre sessões, cookies HttpOnly e autenticação com JWT.',
+      title: 'Protege+',
+      type: 'Em equipe · Primeiro período',
+      description:
+        'Um projeto acadêmico sobre acesso à informação e redes de apoio para vítimas de violência doméstica.',
       detail:
-        'Laboratório que compara cookies simples, HttpOnly, SameSite e JWT por meio de login, consulta de usuário e logout. Usa usuários em memória e contém etapas intencionalmente vulneráveis para aprendizado. Não é um sistema de autenticação pronto para produção.',
+        'Primeiro projeto da faculdade, com pesquisa de contexto, personas, histórias de usuário e prototipação. A proposta aborda canais de apoio e acesso à informação para pessoas em situação de violência doméstica. Apresentado aqui como projeto acadêmico, não como serviço de emergência.',
     },
     en: {
-      title: 'HTTP authentication',
-      type: 'Backend lab',
-      description: 'A hands-on study of sessions, HttpOnly cookies and JWT authentication.',
+      title: 'Protege+',
+      type: 'Team project · First semester',
+      description:
+        'A university project about access to information and support networks for victims of domestic violence.',
       detail:
-        'A lab comparing simple cookies, HttpOnly, SameSite and JWT through login, user lookup and logout. Users are stored in memory, and some stages are intentionally vulnerable for learning. This is not a production-ready authentication system.',
+        'A first-semester project including context research, personas, user stories and prototyping. Its proposal explores support channels and access to information for people experiencing domestic violence. Presented here as an academic project, not an emergency service.',
     },
   },
   {
@@ -168,32 +197,32 @@ export const projects = [
     },
   },
   {
-    id: 'protege',
+    id: 'notae',
     year: 2026,
-    startMonth: 2,
-    deadlineMonth: 6,
-    media: null,
-    category: 'fullstack',
-    visual: 'protege',
-    mark: 'p+',
-    tags: ['Product discovery', 'UX', 'Web'],
-    team: true,
-    url: 'https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427200-protege',
+    startMonth: null,
+    deadlineMonth: null,
+    media: {
+      src: './projects/notae.png',
+      alt: { pt: 'Tela inicial do Notaê no Obsidian', en: 'Notaê home screen in Obsidian' },
+    },
+    category: 'tool',
+    visual: 'notes',
+    mark: 'Notaê',
+    tags: ['JavaScript', 'Obsidian', 'Markdown'],
+    url: 'https://github.com/LukCandeia/Notae',
     pt: {
-      title: 'Protege+',
-      type: 'Em equipe · Primeiro período',
-      description:
-        'Um projeto acadêmico sobre acesso à informação e redes de apoio para vítimas de violência doméstica.',
+      title: 'Notaê',
+      type: 'Ferramenta de estudos',
+      description: 'Um complemento local para Obsidian que facilita a organização dos estudos.',
       detail:
-        'Primeiro projeto da faculdade, com pesquisa de contexto, personas, histórias de usuário e prototipação. A proposta aborda canais de apoio e acesso à informação para pessoas em situação de violência doméstica. Apresentado aqui como projeto acadêmico, não como serviço de emergência.',
+        'Modelo de vault e complemento local para criar disciplinas, organizar estudos independentes e guardar textos, links e arquivos. O conteúdo permanece em Markdown, sem exigir conta ou chave de API. A interface e a lógica funcionam localmente no Obsidian, sem servidor.',
     },
     en: {
-      title: 'Protege+',
-      type: 'Team project · First semester',
-      description:
-        'A university project about access to information and support networks for victims of domestic violence.',
+      title: 'Notaê',
+      type: 'Study tool',
+      description: 'A local Obsidian plugin that makes it easier to organize study materials.',
       detail:
-        'A first-semester project including context research, personas, user stories and prototyping. Its proposal explores support channels and access to information for people experiencing domestic violence. Presented here as an academic project, not an emergency service.',
+        'A vault template and local plugin to create subjects, organize independent studies and save text, links and files. Content stays in Markdown, without requiring an account or API key. Its interface and logic run locally in Obsidian, without a server.',
     },
   },
 ];

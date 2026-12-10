@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { copy } from './content.js';
 import { uiCopy } from './ui-copy.js';
 import { ToolsCarousel } from './components/ToolsCarousel.jsx';
-import { ProjectTimeline } from './components/ProjectTimeline.jsx';
+import { Projects } from './components/Projects.jsx';
 import { Contact } from './components/Contact.jsx';
 
 function readPreference(key, fallback) {
@@ -60,12 +60,15 @@ export default function App() {
           </span>
         </a>
         <nav aria-label={t.navigation} id="navigation">
-          <a href="#about">{t.about}</a>
           <a href="#projects">{t.projects}</a>
           <a href="#experience">{t.experiences}</a>
+          <a href="#about">{t.about}</a>
           <a href="#contact">{t.contact}</a>
         </nav>
         <div className="controls">
+          <a className="nav-cv" href={t.cvFile} download aria-label={t.downloadCvLabel}>
+            CV <PortfolioIcon kind="down" />
+          </a>
           <div className="language" role="group" aria-label={t.language}>
             <button aria-pressed={language === 'pt'} onClick={() => setLanguage('pt')}>
               PT
@@ -98,10 +101,7 @@ export default function App() {
         <section className="bento" id="home" aria-label={t.presentation}>
           <div className="glass introduction">
             <div className="intro-top">
-              <span className="pill">
-                <span className="status-dot" />
-                {t.available}
-              </span>
+              <span className="small">{t.opportunity}</span>
               <span className="tiny">&lt;/&gt;</span>
             </div>
             <div>
@@ -110,13 +110,18 @@ export default function App() {
               <p className="intro-copy">{t.intro}</p>
             </div>
             <div className="intro-bottom">
-              <a className="button primary" href="#projects">
-                {t.viewProjects}
+              <a className="button primary" href={t.cvFile} download aria-label={t.downloadCvLabel}>
+                {t.downloadCv}
+                <span aria-hidden="true">
+                  <PortfolioIcon kind="down" />
+                </span>
+              </a>
+              <a className="button secondary" href="#contact">
+                {t.talk}
                 <span aria-hidden="true">
                   <PortfolioIcon />
                 </span>
               </a>
-              <span className="small">{t.opportunity}</span>
             </div>
           </div>
           <div className="glass identity">
@@ -141,46 +146,8 @@ export default function App() {
               <strong>{ui.work}</strong>
             </p>
           </div>
-          <ToolsCarousel text={ui} />
-          <a className="glass contact-shortcut" href="#contact">
-            <span className="card-label">{t.nextStep}</span>
-            <strong>{t.together}</strong>
-            <span className="shortcut-bottom">
-              {t.talk}
-              <span className="round-arrow" aria-hidden="true">
-                <PortfolioIcon />
-              </span>
-            </span>
-          </a>
         </section>
-        <ProjectTimeline language={language} text={t} />
-        <section className="about-section section" id="about" aria-labelledby="about-heading">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{t.aboutLabel}</p>
-              <h2 id="about-heading">{t.aboutHeading}</h2>
-            </div>
-          </div>
-          <div className="about-grid">
-            <div className="about-copy">
-              <p className="lead">{t.aboutLead}</p>
-              <p>{t.aboutCopy}</p>
-              <p>{t.aboutCopy2}</p>
-              <div className="signature">
-                Lukas Candeia{' '}
-                <span aria-hidden="true">
-                  <PortfolioIcon />
-                </span>
-              </div>
-            </div>
-            <aside className="glass education-card">
-              <p className="eyebrow">{t.educationLabel}</p>
-              <h3>{t.educationTitle}</h3>
-              <p className="education-school">{t.educationSchool}</p>
-              <p>{t.educationCopy}</p>
-            </aside>
-          </div>
-        </section>
+        <Projects language={language} text={t} />
         <section
           className="section experience-section"
           id="experience"
@@ -193,15 +160,15 @@ export default function App() {
             </div>
           </div>
           <div className="experience-list">
-            {t.experience.slice(0, 4).map(([title, description], index) => (
-              <article key={index}>
+            {t.experience.map(([place, period, title, description]) => (
+              <article key={title}>
                 <span className="experience-icon" aria-hidden="true">
                   <PortfolioIcon />
                 </span>
                 <div>
                   <p className="experience-meta">
-                    <span>{t.experienceInstitutions[index]}</span>
-                    <time dateTime="2026">2026</time>
+                    <span>{place}</span>
+                    <span>{period}</span>
                   </p>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -210,34 +177,46 @@ export default function App() {
             ))}
           </div>
         </section>
-        <section className="section stack-section" id="stack" aria-labelledby="stack-heading">
+        <section className="about-section section" id="about" aria-labelledby="about-heading">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">{t.stackLabel}</p>
-              <h2 id="stack-heading">{t.stackHeading}</h2>
+              <p className="eyebrow">{t.aboutLabel}</p>
+              <h2 id="about-heading">{t.aboutHeading}</h2>
             </div>
-            <p>{t.stackIntro}</p>
           </div>
-          <div className="stack-grid">
-            {t.stack.map(([title, skills]) => (
-              <article className="glass stack-card" key={title}>
-                <h3>{title}</h3>
-                <div className="tags">
-                  {skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="practice-list">
-            {t.experience.slice(4).map(([title, description]) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
+          <div className="about-grid">
+            <div className="about-copy">
+              <p className="lead">{t.aboutLead}</p>
+              <p>{t.aboutCopy}</p>
+              <p>{t.aboutCopy2}</p>
+              <div className="practice-list">
+                {t.practices.map(([title, description]) => (
+                  <div className="glass practice-card" key={title}>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <div id="stack">
+              <p className="eyebrow">{t.stackLabel}</p>
+              <h3 className="stack-heading">{t.stackHeading}</h3>
+              <p className="stack-hint">{t.stackHint}</p>
+              <div className="stack-grid">
+                {t.stack.map(([title, skills]) => (
+                  <article className="glass stack-card" key={title}>
+                    <h4>{title}</h4>
+                    <div className="tags">
+                      {skills.map((skill) => (
+                        <span key={skill}>{skill}</span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
+          <ToolsCarousel text={ui} />
         </section>
         <Contact language={language} theme={theme} text={t} ui={ui} />
       </main>
