@@ -1,5 +1,15 @@
-// Ícones vetoriais locais em JSX, sem HTML injetado. Codex usa um símbolo de terminal.
+// Ícones vetoriais locais em JSX, sem HTML injetado. Codex usa um símbolo de terminal;
+// Claude Code usa uma estrela de raios no estilo do símbolo do Claude.
 export const toolIcons = {
+  'Claude Code': (
+    <path
+      d="M16 3v8M16 21v8M3 16h8M21 16h8M6.8 6.8l5.6 5.6M19.6 19.6l5.6 5.6M25.2 6.8l-5.6 5.6M12.4 19.6l-5.6 5.6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+  ),
   Codex: (
     <>
       <rect
