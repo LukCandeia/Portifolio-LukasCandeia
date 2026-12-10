@@ -33,7 +33,10 @@ export const projects = [
     year: 2026,
     startMonth: null,
     deadlineMonth: null,
-    media: null,
+    media: {
+      src: './projects/api-produtos.png',
+      alt: { pt: 'Catálogo de produtos consumindo a API', en: 'Product catalog consuming the API' },
+    },
     category: 'backend',
     visual: 'api',
     mark: '{ }',
@@ -87,7 +90,10 @@ export const projects = [
     year: 2026,
     startMonth: 7,
     deadlineMonth: 12,
-    media: null,
+    media: {
+      src: './projects/bookmark.png',
+      alt: { pt: 'Página inicial do BookMark', en: 'BookMark home page' },
+    },
     category: 'fullstack',
     visual: 'books',
     mark: 'b.',
@@ -109,6 +115,97 @@ export const projects = [
         'A community to discover books, organize reading lists and track reading habits.',
       detail:
         'A university project featuring a catalog, reading lists, favorites, metrics and a social feed. The application connects React to a Node.js and Express API with MongoDB. Its catalog relies on the Google Books API.',
+    },
+  },
+  {
+    id: 'locar',
+    year: 2026,
+    startMonth: null,
+    deadlineMonth: null,
+    media: {
+      src: './projects/locar.png',
+      alt: { pt: 'Página inicial do Locar', en: 'Locar home page' },
+    },
+    category: 'backend',
+    visual: 'api',
+    mark: 'MVC',
+    tags: ['Java', 'Spring Boot', 'MongoDB'],
+    url: 'https://github.com/LukCandeia/SistemaAlugueCarros',
+    pt: {
+      title: 'Locar',
+      type: 'Projeto acadêmico · Concluído',
+      description:
+        'Sistema web de aluguel de automóveis com clientes, agentes e avaliação financeira dos pedidos.',
+      detail:
+        'Sistema para gerir pedidos de aluguel de automóveis, com cadastro de clientes, agentes (empresas e bancos) e automóveis, avaliação financeira dos pedidos e concessão de contratos de crédito. Desenvolvido em três sprints, com modelagem UML e um protótipo em Java e Spring Boot na arquitetura MVC, persistindo os dados em MongoDB. Há uma demonstração publicada no Render.',
+    },
+    en: {
+      title: 'Locar',
+      type: 'University project · Completed',
+      description:
+        'A car rental web system with customers, agents and financial review of rental requests.',
+      detail:
+        'A system for managing car rental requests, with registration of customers, agents (companies and banks) and cars, financial review of requests and credit contracts. Built over three sprints, with UML modeling and a Java and Spring Boot prototype following the MVC architecture, storing data in MongoDB. A demo is deployed on Render.',
+    },
+  },
+  {
+    id: 'barber',
+    year: 2026,
+    startMonth: null,
+    deadlineMonth: null,
+    media: {
+      src: './projects/barber-candeia.png',
+      alt: { pt: 'Página inicial do site Barber Candeia', en: 'Barber Candeia website home page' },
+    },
+    category: 'freelance',
+    visual: 'beauty',
+    mark: 'BC',
+    tags: ['Web', 'UX', 'WhatsApp'],
+    url: 'https://github.com/LukCandeia/Web-Barber-Candeia',
+    pt: {
+      title: 'Barber Candeia',
+      type: 'Freelance · Entregue',
+      description: 'Site para uma barbearia, com serviços, galeria e agendamento pelo WhatsApp.',
+      detail:
+        'Site desenvolvido para uma barbearia, com apresentação dos serviços, galeria de cortes e agendamento pelo WhatsApp com mensagem pré-preenchida. Demonstração em web-barber-candeia.onrender.com.',
+    },
+    en: {
+      title: 'Barber Candeia',
+      type: 'Freelance · Delivered',
+      description: 'A barbershop website with services, a gallery and WhatsApp booking.',
+      detail:
+        'A website built for a barbershop, with service listings, a haircut gallery and WhatsApp booking with a prefilled message. Demo at web-barber-candeia.onrender.com.',
+    },
+  },
+  {
+    id: 'cbsoft',
+    year: 2026,
+    startMonth: null,
+    deadlineMonth: null,
+    media: {
+      src: './projects/cbsoft.webp',
+      alt: { pt: 'Página inicial do site do CBSoft 2027', en: 'CBSoft 2027 website home page' },
+    },
+    category: 'frontend',
+    visual: 'notes',
+    mark: '27',
+    tags: ['React', 'TypeScript'],
+    url: 'https://icei.pucminas.br/cbsoft27/',
+    pt: {
+      title: 'Site do CBSoft 2027',
+      type: 'Colaboração · PUC Minas',
+      description:
+        'Site do Congresso Brasileiro de Software, onde implementei issues com critérios de aceite.',
+      detail:
+        'Colaborei no site do Congresso Brasileiro de Software 2027, que acontece na PUC Minas. Implementei issues com critérios de aceite em React e TypeScript, como ajustes de navegação, publicação de chamadas de trabalhos e revisão de conteúdo em português e inglês.',
+    },
+    en: {
+      title: 'CBSoft 2027 website',
+      type: 'Contribution · PUC Minas',
+      description:
+        'The Brazilian Software Congress website, where I delivered issues with acceptance criteria.',
+      detail:
+        'I contributed to the website of the 2027 Brazilian Software Congress, hosted at PUC Minas. I delivered issues with acceptance criteria in React and TypeScript, such as navigation changes, publishing calls for papers and reviewing content in Portuguese and English.',
     },
   },
   {
@@ -174,7 +271,13 @@ export const projects = [
     year: 2026,
     startMonth: null,
     deadlineMonth: null,
-    media: null,
+    media: {
+      src: './projects/alessandra.webp',
+      alt: {
+        pt: 'Página inicial do site Alessandra Design',
+        en: 'Alessandra Design website home page',
+      },
+    },
     category: 'freelance',
     visual: 'beauty',
     mark: 'af',
@@ -194,6 +297,37 @@ export const projects = [
       description: 'A website for presenting beauty services and contacting the professional.',
       detail:
         'A website project for an eyebrow designer. The documented brief includes services, before-and-after photos, location and a WhatsApp link with details about the desired appointment.',
+    },
+  },
+  {
+    id: 'maze',
+    year: 2026,
+    startMonth: null,
+    deadlineMonth: null,
+    media: {
+      src: './projects/maze-escape.png',
+      alt: { pt: 'Tela do jogo Maze Escape', en: 'Maze Escape gameplay screen' },
+    },
+    category: 'game',
+    visual: 'auth',
+    mark: 'eco',
+    tags: ['Python', 'Pygame'],
+    team: true,
+    url: 'https://github.com/arturity7/Maze-Escape',
+    pt: {
+      title: 'Maze Escape',
+      type: 'Em equipe · Projeto final de Algoritmos',
+      description:
+        'Jogo 2D de labirinto com paredes invisíveis, reveladas por pulsos de eco-localização.',
+      detail:
+        'Jogo 2D em Python e Pygame, desenvolvido como projeto final da disciplina de Algoritmos. O labirinto fica às escuras, e o jogador emite pulsos de eco-localização que revelam por alguns instantes as paredes e a saída.',
+    },
+    en: {
+      title: 'Maze Escape',
+      type: 'Team project · Algorithms final project',
+      description: 'A 2D maze game with invisible walls revealed by echolocation pulses.',
+      detail:
+        'A 2D game in Python and Pygame, built as the final project for an Algorithms course. The maze is dark, and the player sends echolocation pulses that briefly reveal the walls and the exit.',
     },
   },
   {
