@@ -249,7 +249,7 @@ export const projects = [
     category: 'backend',
     visual: 'hospital',
     mark: '+',
-    tags: ['POO / OOP', 'API', 'Arquitetura / Architecture'],
+    tags: ['Java', 'Spring Boot', 'PostgreSQL'],
     team: true,
     url: 'https://github.com/5byp8r/TrabalhoPraticoProgModular',
     pt: {
